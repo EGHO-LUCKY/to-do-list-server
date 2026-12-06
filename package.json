@@ -1,0 +1,25 @@
+{
+  "name": "to-do-list-server",
+  "version": "1.0.0",
+  "description": "A to-do list server",
+  "homepage": "https://github.com/EGHO-LUCKY/to-do-list-server#readme",
+  "bugs": {
+    "url": "https://github.com/EGHO-LUCKY/to-do-list-server/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EGHO-LUCKY/to-do-list-server.git"
+  },
+  "license": "ISC",
+  "author": "LUCKY EGHO",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2"
+  }
+}
