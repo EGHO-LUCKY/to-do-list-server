@@ -1,3 +1,17 @@
+const { Types } = require('mongoose');
+
+
+const isValidId = (id) => {
+        if (!Types.ObjectId.isValid(id)) return false
+        return true
+}
+
+const validateId = (req, res, next) => {
+        const id = req.params.id;
+        if (!isValidId(id)) return res.status(400).json({message: `Invalid ID: ${id}`});
+        next();
+}
+
 const isValidDate = (dateString) => {
         if (typeof dateString !== 'string') return false;
         
@@ -28,6 +42,9 @@ const validateDate = (req, res, next) => {
                 date.getUTCDate() === day
         )) return res.status.json({ message: "Invalid Date string. Follow this format 'YYYY-MM-DD'"});
         
+        if (date.getTime() <= Date.now()) return res.status(400)
+            .json({message: "Due date must be in the future."});
+
         next();
 }
 
@@ -41,4 +58,10 @@ const validatePriority = (req, res, next) => {
     }
 
     next();
+}
+
+module.exports = {
+    validateDate,
+    validatePriority,
+    validateId
 }
