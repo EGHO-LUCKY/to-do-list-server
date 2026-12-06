@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const todoRoute = require('./routes/todoRoute');
 
 const app = express();
 
@@ -11,8 +12,17 @@ app.use(express.json());
 const connectDB = require('./config/db');
 connectDB();
 
+
+// REGISTER ROUTE
+app.use("/api/", todoRoute);
+
+// HANDLES UNDEFINED ROUTES
+app.use((req, res) => {
+    res.status(404).send("This route is not available");
+});
+
 // SERVER
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server is running at PORT ${PORT}`);
 })
