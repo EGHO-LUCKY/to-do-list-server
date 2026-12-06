@@ -2,17 +2,16 @@ const Todo = require('../models/todo');
 
 const createTodo = async (req, res) => {
     const { title, description, priority, dueDate } = req.body;
-
-    if ( !title, !description, !dueDate ) return res.status(400).json({ message: 'missing fields' });
+    if ( !title, !description ) return res.status(400).json({ message: 'missing fields' });
 
     try {
-        const todo = Todo.create({
+        const todo = await Todo.create({
             title,
             description,
             priority,
             dueDate
         })
-        return res.status(201).json({message: "Task created successfully"});
+        return res.status(201).json({message: "Task created successfully", task: todo});
 
     } catch(err) {
         console.log(err.message);
@@ -25,6 +24,8 @@ const getTodos = async (req, res) => {
         const todos = await Todo.find();
         if (todos.length === 0) return res.status(404)
             .json({message: "No task found."});
+
+        return res.status(200).json({ todos });
 
     } catch(err) {
         console.log(err.message);
@@ -64,6 +65,7 @@ const updateTodo = async (req, res) => {
             { returnDocument: 'after' } // returns a copy of the updated todo
         );
 
+        console.log(updatedTodo);
         if (!updatedTodo) return res.status(404)
             .json({message: `Task with id ${id} not found.`});
 
@@ -89,4 +91,12 @@ const deleteTodoById = async (req, res) => {
         console.log(err.message);
         return res.status(500).json({message: "Unable to delete task. Please try again."});
     }
+}
+
+module.exports =  {
+    createTodo,
+    getTodos,
+    getTodoById,
+    updateTodo,
+    deleteTodoById
 }
