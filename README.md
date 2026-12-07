@@ -1,136 +1,163 @@
-Todo API
+# Todo API
 
 A simple RESTful Todo API that allows users to create, retrieve, update, and delete tasks.
 
-Base URL
-http
-http://localhost:3000/api/todo
+## Base URL
 
-API Endpoints
-Method	Endpoint	Description
-POST	/api/todo	Create a new task
-GET	/api/todo	Retrieve all tasks
-GET	/api/todo/:id	Retrieve a task by ID
-POST	/api/todo/:id	Update an existing task
-DELETE	/api/todo/:id	Delete a task
-1. Create a New Task
+```http
+http://localhost:3000/api/todo
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/todo` | Create a new task |
+| GET | `/api/todo` | Retrieve all tasks |
+| GET | `/api/todo/:id` | Retrieve a task by ID |
+| POST | `/api/todo/:id` | Update an existing task |
+| DELETE | `/api/todo/:id` | Delete a task |
+
+---
+
+## 1. Create a New Task
 
 Creates a new todo task.
 
-Endpoint:
+**Endpoint:**
 
-http
+```http
 POST /api/todo
+```
 
+**Headers:**
 
-Headers:
-
-http
+```http
 Content-Type: application/json
+```
 
+**Request Body:**
 
-Request Body:
-
-json
+```json
 {
   "title": "Buy some clothings",
   "description": "This is important",
   "priority": "low",
   "dueDate": "2026-12-20"
 }
+```
 
-2. Get All Tasks
+## 2. Get All Tasks
 
 Retrieves all available todo tasks.
 
-Endpoint:
+**Endpoint:**
 
-http
+```http
 GET /api/todo
+```
 
-3. Get Task By ID
+## 3. Get Task by ID
 
 Retrieves a specific todo task using its unique ID.
 
-Endpoint:
+**Endpoint:**
 
-http
+```http
 GET /api/todo/:id
+```
 
+**Example:**
 
-Example:
-
-http
+```http
 GET /api/todo/6b159cd673bc42637e805414
+```
 
-4. Update a Task
+## 4. Update a Task
 
 Updates an existing todo task using its unique ID.
 
-Endpoint:
+**Endpoint:**
 
-http
+```http
 POST /api/todo/:id
+```
 
+**Example:**
 
-Example:
-
-http
+```http
 POST /api/todo/5b159ba1dadac72eedbf56e2
+```
 
+**Headers:**
 
-Headers:
-
-http
+```http
 Content-Type: application/json
+```
 
+**Request Body:**
 
-Request Body:
-
-json
+```json
 {
   "description": "Looking good is good business",
   "priority": "low",
   "dueDate": "2012-02-20"
 }
+```
 
-5. Delete a Task
+## 5. Delete a Task
 
 Deletes a specific todo task using its unique ID.
 
-Endpoint:
+**Endpoint:**
 
-http
+```http
 DELETE /api/todo/:id
+```
 
+**Example:**
 
-Example:
-
-http
+```http
 DELETE /api/todo/eb15e8aae92a93ebbbf6285d
+```
 
-Task Properties
-Property	Description	Example
-title	The title of the task	"Buy some clothings"
-description	Details about the task	"This is important"
-priority	The priority level of the task	"low"
-dueDate	The task's due date	"2026-12-20"
-Getting Started
-Clone the repository.
-Install the project dependencies.
-Configure your environment variables.
-Start the development server.
+---
+
+## Task Properties
+
+| Property | Description | Example |
+|---|---|---|
+| `title` | The title of the task | `"Buy some clothings"` |
+| `description` | Details about the task | `"This is important"` |
+| `priority` | The priority level of the task | `"low"` |
+| `dueDate` | The task's due date | `"2026-12-20"` |
+
+---
+
+## Getting Started
+
+Follow these steps to run the project locally:
+
+1. Clone the repository.
+2. Navigate into the project directory.
+3. Install the project dependencies.
+4. Configure your environment variables.
+5. Start the development server.
+
 Your API will be available at:
-http
+
+```http
 http://localhost:3000/api/todo
+```
 
-Testing the API
+## Testing the API
 
-You can test the endpoints using any API testing tool, such as:
+You can test the API endpoints using any API testing tool, such as:
 
-Postman
-Insomnia
-VS Code REST Client
-License
+- [Postman](https://www.postman.com/)
+- [Insomnia](https://insomnia.rest/)
+- VS Code REST Client
+
+## License
 
 This project is open-source and available for learning and development purposes.
